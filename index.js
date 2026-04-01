@@ -11,6 +11,7 @@
  * echo("test", 1); // "test"
  */
 export function echo(word, n) {
+  return word.repeat(n);
   // TODO
 }
 
@@ -27,6 +28,7 @@ export function echo(word, n) {
  * echoWithSpace("test", 1); // "test"
  */
 export function echoWithSpace(word, n) {
+  return word.repeat(n).split("").join(" ");
   // TODO
 }
 
@@ -42,6 +44,7 @@ export function echoWithSpace(word, n) {
  * sumTo(100); // 5050
  */
 export function sumTo(n) {
+  return (n * (n + 1)) / 2;
   // TODO
 }
 
@@ -58,6 +61,7 @@ export function sumTo(n) {
  * sumFromTo(2, 2); // 2
  */
 export function sumFromTo(a, z) {
+  return ((z - a + 1) * (a + z)) / 2;
   // TODO
 }
 
@@ -73,6 +77,9 @@ export function sumFromTo(a, z) {
  * countdown(5); // logs 5, 4, 3, 2, 1
  */
 export function countdown(n) {
+  for (let i = n; i >= 1; i--) {
+    console.log(i);
+  }
   // TODO
 }
 
@@ -88,6 +95,11 @@ export function countdown(n) {
  * sumOddsToN(1); // 1
  */
 export function sumOddsToN(n) {
+  let sum = 0;
+  for (let i = 1; i <= n; i += 2) {
+    sum += i;
+  }
+  return sum;
   // TODO
 }
 
@@ -108,6 +120,16 @@ export function sumOddsToN(n) {
  * getGrowthTime(5, 78); // 80
  */
 export function getGrowthTime(start, target) {
+  if (start <= 0) {
+    return undefined;
+  }
+  let minutes = 0;
+  let cells = start;
+  while (cells < target) {
+    cells *= 2;
+    minutes += 20;
+  }
+  return minutes;
   // TODO
 }
 
@@ -128,6 +150,16 @@ export function getGrowthTime(start, target) {
  * getCompoundTime(30000, 0.04, 50000); // 14
  */
 export function getCompoundTime(start, rate, target) {
+  if (start <= 0 || rate <= 0) {
+    return undefined;
+  }
+  let years = 0;
+  let amount = start;
+  while (amount < target) {
+    amount *= 1 + rate;
+    years++;
+  }
+  return years;
   // TODO
 }
 
@@ -154,8 +186,23 @@ export function getCompoundTime(start, rate, target) {
  * moveWater(7, 3); // 1
  */
 export function moveWater(colander, bucket) {
-  // TODO
+  let trips = 0;
+  let waterMoved = 0;
+  let currentCapacity = colander;
+
+  while (waterMoved < bucket) {
+    if (currentCapacity > 0) {
+      waterMoved += currentCapacity;
+      currentCapacity--;
+    } else {
+      waterMoved += 1;
+    }
+    trips++;
+  }
+
+  return trips;
 }
+// TODO
 
 /**
  * This is a classic interview question! :)
@@ -173,6 +220,17 @@ export function moveWater(colander, bucket) {
  * @example
  * fizzbuzz(15); // logs 1, 2, fizz, 4, buzz, fizz, 7, 8, fizz, buzz, 11, fizz, 13, 14, fizzbuzz
  */
+// TODO
 export function fizzbuzz(n) {
-  // TODO
+  for (let i = 1; i <= n; i++) {
+    if (i % 3 === 0 && i % 5 === 0) {
+      console.log("fizzbuzz");
+    } else if (i % 3 === 0) {
+      console.log("fizz");
+    } else if (i % 5 === 0) {
+      console.log("buzz");
+    } else if (i < 0) {
+      console.log(i);
+    }
+  }
 }
